@@ -20,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=e6aac974">
+<link rel="stylesheet" href="/assets/site.css?v=4d525ea9">
 </head>
 <body>
   <div class="grid-bg"></div>
@@ -84,12 +84,12 @@
           <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" style="display:none" aria-hidden="true"/>
           <input type="hidden" name="_subject" value="New MSP partner inquiry"/>
           <div class="two">
-            <input type="text" name="name" placeholder="Your name" required/>
-            <input type="text" name="company" placeholder="MSP name" required/>
+            <input type="text" name="name" placeholder="Your name" aria-label="Your name" required/>
+            <input type="text" name="company" placeholder="MSP name" aria-label="MSP name" required/>
           </div>
           <div class="two">
-            <input type="email" name="email" placeholder="Work email" required/>
-            <input type="tel" name="phone" placeholder="Phone"/>
+            <input type="email" name="email" placeholder="Work email" aria-label="Work email" required/>
+            <input type="tel" name="phone" placeholder="Phone" aria-label="Phone"/>
           </div>
           <div class="two">
             <select name="inquiry" id="inquiry" aria-label="What do you need?">
@@ -97,10 +97,11 @@
               <option>Free test ticket</option>
               <option>Network project quote</option>
             </select>
-            <input type="text" name="psa" placeholder="PSA / RMM you use"/>
+            <input type="text" name="psa" placeholder="PSA / RMM you use" aria-label="PSA / RMM you use"/>
           </div>
-          <textarea name="message" rows="5" placeholder="What kind of network work is piling up? (gear, number of clients, ticket volume)"></textarea>
+          <textarea name="message" rows="5" placeholder="What kind of network work is piling up? (gear, number of clients, ticket volume)" aria-label="What kind of network work is piling up? (gear, number of clients, ticket volume)"></textarea>
           <button class="btn btn-cyan" type="submit" style="min-height:50px; font-size:15px;">Send it over</button>
+          <p class="form-error" id="form-error" role="alert" hidden></p>
         </form>
       </div>
     </section>
@@ -116,6 +117,6 @@
     </div>
     <div class="wrap foot-copy mono">&copy; 2026 River Otter Tech &middot; Westfield, MA &middot; White-label network ops for MSPs</div>
   </footer>
-<script src="/assets/site.js?v=e6aac974"></script>
+<script src="/assets/site.js?v=4d525ea9"></script>
 </body>
 </html>
