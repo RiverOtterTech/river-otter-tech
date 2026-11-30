@@ -76,8 +76,9 @@
         ctx.beginPath(); ctx.arc(x, y, 1.8, 0, 6.28); ctx.fill();
       });
       t++;
-      if (!reduce) requestAnimationFrame(draw);
+      if (!reduce && !document.hidden) requestAnimationFrame(draw);
     }
+    document.addEventListener('visibilitychange', () => { if (!document.hidden && !reduce) requestAnimationFrame(draw); });
     let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { build(); if (reduce) draw(); }, 200); });
     build(); draw();
   })();
@@ -101,7 +102,17 @@
   }), { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
   document.querySelectorAll('.reveal').forEach(el => io.observe(el));
 
-  // Pre-select inquiry type from CTAs
+  // Pre-fill plan from "Get pricing" links (?plan=...)
+  (function () {
+    const plan = new URLSearchParams(location.search).get('plan');
+    const f = document.getElementById('plan');
+    if (!plan || !f) return;
+    f.value = plan;
+    const subj = document.querySelector('#contact-form input[name=_subject]');
+    if (subj) subj.value = 'Pricing request: ' + plan;
+    const msg = document.querySelector('#contact-form textarea[name=message]');
+    if (msg && !msg.value) msg.value = 'I\'d like pricing for the ' + plan + ' plan.';
+  })();
 
 
   // Contact form (Formspree)
@@ -110,12 +121,14 @@
     e.preventDefault();
     const btn = form.querySelector('button[type=submit]');
     btn.textContent = 'Sending...'; btn.disabled = true;
+    const err0 = document.getElementById('form-error'); if (err0) err0.hidden = true;
     try {
       const r = await fetch('https://formspree.io/f/mzdwkzkg', { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
       if (r.ok) { location.href = '/thank-you/'; return; }
       throw 0;
     } catch {
-      alert('Something went wrong. Please try again or email hello@riverottertech.com.');
+      const err = document.getElementById('form-error');
+      if (err) { err.textContent = 'Something went wrong sending that. Please try again, or email hello@riverottertech.com.'; err.hidden = false; }
       btn.textContent = 'Send it over'; btn.disabled = false;
     }
   });
