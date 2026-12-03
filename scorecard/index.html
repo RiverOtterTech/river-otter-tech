@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Free Small Business IT Scorecard + Fix Guide | River Otter Tech</title>
+<meta name="description" content="Answer 12 quick questions to score your small business IT, then get a fix guide with step-by-step how-to videos for anything you missed."/>
+<link rel="canonical" href="https://riverottertech.com/scorecard/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="River Otter Tech">
+<meta property="og:title" content="How safe is your small business IT? Take the 3-minute scorecard">
+<meta property="og:description" content="Answer 12 quick questions and get a free fix guide with how-to videos for anything you missed.">
+<meta property="og:url" content="https://riverottertech.com/scorecard/">
+<meta property="og:image" content="https://riverottertech.com/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#030c15">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css?v=3e77dad7">
+</head>
+<body>
+  <div class="grid-bg"></div>
+  <div class="glow a"></div><div class="glow b"></div>
+  <canvas id="topo"></canvas>
+
+  <header class="nav" id="nav">
+    <div class="wrap">
+      <div class="nav-inner">
+        <a class="brand" href="/">
+          <img src="/assets/logo-sm.png" alt="River Otter Tech logo"/>
+          <div><strong>River Otter Tech</strong><span>MANAGED IT &middot; WESTERN MASS</span></div>
+        </a>
+        <nav class="nav-links">
+          <a href="/business/">Managed IT</a>
+          <a href="/scorecard/" class="active" aria-current="page">IT scorecard</a>
+          <a href="/downtime-calculator/">Downtime calculator</a>
+          <a href="/about/">About</a>
+          <a href="/blog/">Blog</a>
+          <a href="/contact/">Contact</a>
+        </nav>
+        <a class="btn btn-cyan nav-cta" href="/business/#checkup">Free IT health check</a>
+        <button class="menu-btn" id="menu-btn" aria-label="Menu">&#9776;</button>
+      </div>
+      <nav class="mobile-menu" id="mobile-menu">
+        <a href="/business/">Managed IT</a>
+        <a href="/scorecard/" class="active">IT scorecard</a>
+        <a href="/downtime-calculator/">Downtime calculator</a>
+        <a href="/about/">About</a>
+        <a href="/blog/">Blog</a>
+        <a href="/contact/">Contact</a>
+        <a href="/business/#checkup" style="color:var(--cyan)">Free IT health check &rarr;</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="wrap page-hero sc-wrap">
+      <div class="reveal">
+        <div class="eyebrow">free tool &middot; it scorecard</div>
+        <h1 class="title">How safe is your<br><span style="color:var(--cyan)">business IT?</span></h1>
+        <p class="sub">12 yes-or-no questions, about 3 minutes. You get a score plus a fix guide with plain-English steps and how-to videos for anything you missed. No email needed to see your results.</p>
+      </div>
+    </section>
+
+    <section class="wrap sc-wrap" id="quiz" style="position:relative;z-index:1;padding-bottom:80px">
+      <div class="sc-progress no-print"><span id="prog-t">0 / 12 answered</span><div class="bar"><i id="prog-b" style="width:0"></i></div></div>
+      <div id="questions"></div>
+      <div class="sc-submit no-print">
+        <button class="btn btn-cyan" id="see" type="button" disabled>See my score &amp; fix guide &rarr;</button>
+        <span id="see-hint">Answer all 12 to see your results. "Not sure" is a fine answer.</span>
+      </div>
+    </section>
+
+    <section class="wrap sc-wrap" id="results" hidden style="position:relative;z-index:1;padding:130px 0 40px">
+      <div class="panel hl">
+        <div class="result-head">
+          <div class="ring">
+            <svg viewBox="0 0 120 120"><circle class="bg" cx="60" cy="60" r="52"/><circle class="fg" id="ring-fg" cx="60" cy="60" r="52" stroke-dasharray="326.7" stroke-dashoffset="326.7"/></svg>
+            <div><div><b id="score">0</b><span>out of 100</span></div></div>
+          </div>
+          <div>
+            <span class="grade" id="grade"></span>
+            <h2 id="headline" style="font-size:clamp(22px,2.6vw,30px);margin-bottom:8px"></h2>
+            <p class="hint" id="summary" style="margin-bottom:0"></p>
+          </div>
+        </div>
+        <div class="hero-actions no-print" style="margin-top:24px">
+          <a class="btn btn-cyan" href="/business/#checkup">Have us check it for free &rarr;</a>
+          <button class="btn btn-outline" type="button" onclick="window.print()">Print / save as PDF</button>
+          <button class="btn btn-outline" type="button" id="retake">Retake</button>
+        </div>
+      </div>
+
+      <h2 class="title" style="font-size:clamp(26px,3vw,36px);margin:44px 0 8px">Your fix guide</h2>
+      <p class="hint" style="color:var(--muted);margin-bottom:22px">Ordered by what to fix first. Most of these take under an hour. Videos open on YouTube. Your router or software may look a little different, so look for the same setting names.</p>
+      <div id="fixes"></div>
+
+      <div class="panel no-print" style="margin-top:28px">
+        <h2>Want this fix list in your inbox?</h2>
+        <p class="hint" style="margin-bottom:6px">I'll email you a copy of this fix list, usually the same day. No spam.</p>
+        <form class="mini-form" id="send-form">
+          <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" style="display:none" aria-hidden="true"/>
+          <input type="text" name="name" placeholder="First name"/>
+          <input type="text" name="company" placeholder="Business name"/>
+          <input type="email" name="email" placeholder="Email" required/>
+          <button class="btn btn-cyan" type="submit">Send it</button>
+        </form>
+        <div class="form-msg" id="send-msg"></div>
+      </div>
+
+      <div id="passed-wrap" style="margin-top:28px">
+        <h3 style="font-size:17px;margin-bottom:10px">Already in good shape</h3>
+        <ul class="passed" id="passed"></ul>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap foot">
+      <div class="brand"><img src="/assets/logo-sm.png" alt=""/><strong style="font-size:15px">River Otter Tech</strong></div>
+      <nav class="foot-links">
+        <a href="/business/">Managed IT</a><a href="/scorecard/">IT scorecard</a><a href="/downtime-calculator/">Downtime calculator</a><a href="/about/">About</a><a href="/blog/">Blog</a><a href="/contact/">Contact</a><a href="/services/">For MSPs</a>
+      </nav>
+      <a class="mail" href="mailto:hello@riverottertech.com">hello@riverottertech.com</a>
+    </div>
+    <div class="wrap foot-copy mono">&copy; 2026 River Otter Tech &middot; Westfield, MA &middot; Managed IT for Western Mass small businesses</div>
+  </footer>
+<script src="/assets/site.js?v=3e77dad7"></script>
+<script>
+(function () {
+  // To swap in your own videos later, replace any `q:` search with `url:` pointing at the exact video.
+  const yt = q => 'https://www.youtube.com/results?search_query=' + encodeURIComponent(q);
+  const Q = [
+    { id:'mfa', group:'Accounts & passwords', w:12, pri:'Fix first',
+      q:'Does everyone need a code or app prompt to log in to work email (MFA)?',
+      hint:'Microsoft 365 or Google Workspace, including the owner and any shared mailboxes.',
+      title:'Turn on multi-factor authentication (MFA)',
+      why:'Stolen passwords are the most common way small businesses get hacked. MFA stops most of those logins even when the password is known.',
+      steps:['Microsoft 365: an admin goes to entra.microsoft.com, opens Identity &rarr; Overview &rarr; Properties, and turns on Security defaults.','Google Workspace: in admin.google.com, open Security &rarr; Authentication &rarr; 2-Step Verification and turn on enforcement.','Give staff a heads-up and have them install the Microsoft Authenticator or Google Authenticator app.'],
+      vids:[{t:'Microsoft 365: turn on Security Defaults', q:'turn on security defaults Microsoft 365 MFA'},{t:'Google Workspace: enforce 2-Step Verification', q:'Google Workspace admin enforce 2-step verification'}] },
+    { id:'pwm', group:'Accounts & passwords', w:8, pri:'High',
+      q:'Does your team use a password manager instead of reusing passwords or keeping them in a notebook or spreadsheet?',
+      hint:'Bitwarden, 1Password, Keeper and similar.',
+      title:'Set up a business password manager',
+      why:'One reused password that leaks from some other website can unlock your email, bank and software. A password manager makes a unique password for every login and lets you share logins safely.',
+      steps:['Pick one (Bitwarden has a low-cost business plan). Set it up for yourself first.','Move shared logins (bank, vendor portals, Wi-Fi) into a shared folder.','Add staff, and turn off password saving in the browser.'],
+      vids:[{t:'Bitwarden setup for beginners', q:'Bitwarden password manager beginner setup tutorial'}] },
+    { id:'offb', group:'Accounts & passwords', w:8, pri:'High',
+      q:'When someone leaves, are their email and software logins shut off the same day?',
+      hint:'Including shared passwords they knew, like Wi-Fi or vendor portals.',
+      title:'Shut off accounts the day someone leaves',
+      why:'Former employees with working logins are a common cause of data leaks and surprise bills. It\'s also an easy way in for attackers if that old account is never watched.',
+      steps:['Block sign-in on their email account and reset the password (don\'t delete it right away; you may need their mail).','Remove them from shared software, vendor portals and the password manager.','Change shared passwords they knew, like Wi-Fi or the alarm code.'],
+      vids:[{t:'Microsoft 365: block sign-in for a former employee', q:'Microsoft 365 admin block sign-in offboard user'}] },
+    { id:'admin', group:'Computers', w:6, pri:'Medium',
+      q:'Do staff log in to their PCs with regular accounts, not administrator accounts?',
+      hint:'If anyone can install software without asking, the answer is probably no.',
+      title:'Take away everyday admin rights',
+      why:'If a staff member clicks something bad while logged in as an administrator, the malware gets full control of the PC. A regular account blocks most of that.',
+      steps:['Create one separate admin account per PC with a strong password stored in your password manager.','Change everyday user accounts to Standard in Settings &rarr; Accounts &rarr; Other users.','Use the admin login only when installing software.'],
+      vids:[{t:'Windows 11: change an account from Administrator to Standard', q:'Windows 11 change account type administrator to standard user'}] },
+    { id:'win11', group:'Computers', w:8, pri:'High',
+      q:'Are all your PCs running Windows 11 (or a supported Mac)?',
+      hint:'Microsoft stopped free security updates for Windows 10 in October 2025.',
+      title:'Get off Windows 10',
+      why:'PCs without security updates get known security holes that are never fixed. That makes them an easy target.',
+      steps:['Check each PC: Settings &rarr; System &rarr; About shows the Windows version.','Run the PC Health Check app to see if the PC can upgrade to Windows 11 for free.','Plan to replace PCs that can\'t upgrade, starting with the ones that handle email or banking.'],
+      vids:[{t:'Check if your PC can run Windows 11', q:'PC Health Check app Windows 11 compatibility upgrade'}] },
+    { id:'upd', group:'Computers', w:6, pri:'Medium',
+      q:'Do your PCs install Windows and software updates automatically?',
+      hint:'Not "someone clicks Remind me later for three months".',
+      title:'Turn on automatic updates',
+      why:'Most attacks use holes that were fixed months ago. Updates that install on their own close those holes without anyone remembering to.',
+      steps:['Settings &rarr; Windows Update: turn on "Get the latest updates as soon as they\'re available".','Set Active hours so restarts happen after closing time.','Turn on auto-update in browsers, Adobe Reader, Zoom and other common apps.'],
+      vids:[{t:'Windows 11 automatic updates settings', q:'Windows 11 turn on automatic updates active hours'}] },
+    { id:'av', group:'Computers', w:6, pri:'Medium',
+      q:'Is antivirus turned on and up to date on every PC?',
+      hint:'Microsoft Defender (built into Windows) counts if it\'s on.',
+      title:'Make sure antivirus is actually on',
+      why:'Expired trial antivirus software can quietly turn off the protection that\'s built into Windows. Then nothing is protecting the PC.',
+      steps:['Open Windows Security and check that Virus &amp; threat protection shows a green check.','Uninstall expired trial antivirus that came with the PC.','Run a Quick scan and confirm the protection updates are recent.'],
+      vids:[{t:'Check that Microsoft Defender is turned on', q:'Windows Security check Microsoft Defender antivirus turned on'}] },
+    { id:'guest', group:'Network & Wi-Fi', w:8, pri:'High',
+      q:'Are customers and guests on a separate Wi-Fi network from your staff computers?',
+      hint:'If there\'s one Wi-Fi password everyone uses, the answer is no.',
+      title:'Put guests on their own Wi-Fi',
+      why:'Anyone on your staff Wi-Fi can reach your PCs, printers and shared files. A guest network gives visitors internet access and nothing else.',
+      steps:['Log in to your router or Wi-Fi system and turn on the Guest network feature.','Give it a different name and password, and turn on "client isolation" if offered.','Change the staff Wi-Fi password and only give it to staff devices.'],
+      vids:[{t:'How to set up a guest Wi-Fi network', q:'how to set up guest wifi network on router'}] },
+    { id:'router', group:'Network & Wi-Fi', w:6, pri:'Medium',
+      q:'Has the router or firewall admin password been changed from the default, and has its firmware been updated in the last year?',
+      hint:'The admin login is different from the Wi-Fi password.',
+      title:'Lock down and update your router',
+      why:'Default router passwords are posted online, and old router firmware has known holes. Your router is the front door to your whole network.',
+      steps:['Find the router\'s login address on its label (often 192.168.1.1) and sign in.','Change the admin password and store it in your password manager.','Check for a firmware update, or turn on automatic updates. Turn off "remote management" unless your IT provider uses it.'],
+      vids:[{t:'Change your router admin password', q:'how to change router admin password'},{t:'Update router firmware', q:'how to update router firmware'}] },
+    { id:'isp', group:'Network & Wi-Fi', w:4, pri:'Quick win',
+      q:'If the internet goes down, does someone know who to call and have your account number ready?',
+      hint:'Without digging through old emails.',
+      title:'Make an "internet is down" sheet',
+      why:'Outages run longer when nobody knows the account number, who the provider is, or the right order to restart things. Use the downtime calculator to see what each hour costs.',
+      steps:['Write your internet provider, phone number and account number on one page and tape it near the router.','Add the restart order: modem first, wait 2 minutes, then the router, then the Wi-Fi gear.','Have a backup plan, like a phone hotspot or a cellular backup for the router.'],
+      vids:[{t:'Restart your modem and router the right way', q:'how to restart modem and router correct order'}] },
+    { id:'backup', group:'Your data', w:10, pri:'Fix first',
+      q:'Are your important files backed up automatically to the cloud or off-site, every day?',
+      hint:'A USB drive someone remembers to plug in sometimes doesn\'t count.',
+      title:'Back up your files automatically, off-site',
+      why:'A dead hard drive, a stolen laptop or ransomware can wipe out years of client files in minutes. If the only copy is in the office, the backup can go too.',
+      steps:['If you have Microsoft 365, turn on OneDrive folder backup for Desktop, Documents and Pictures on every PC.','Move shared files off a single PC into SharePoint, OneDrive or Google Drive.','Check line-of-business apps (QuickBooks Desktop, practice software) for their own backup settings.'],
+      vids:[{t:'OneDrive: back up Desktop & Documents automatically', q:'OneDrive folder backup Desktop Documents Windows 11'}] },
+    { id:'phish', group:'Your people', w:8, pri:'High',
+      q:'Does your team know how to spot a phishing email, and who to tell if they click something?',
+      hint:'Fake invoices, "your mailbox is full", and gift card requests from the "boss".',
+      title:'Teach the team to spot phishing',
+      why:'Most break-ins start with an email. Staff who know the signs, and who report a click right away instead of hiding it, keep a small mistake from turning into a big one.',
+      steps:['Share a 5-minute video at the next staff meeting.','Set one rule: never pay or change bank details based on an email alone; call the person at a number you already know.','Tell everyone who to report a bad click to, and promise nobody gets in trouble for reporting.'],
+      vids:[{t:'How to spot a phishing email', q:'how to spot a phishing email small business training'}] }
+  ];
+  const total = Q.reduce((s, x) => s + x.w, 0);
+  const ans = {};
+  const ytIcon = '<svg viewBox="0 0 24 24"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12 31 31 0 0 0 1 16.8a3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.7 15.1V8.9L15.5 12z"/></svg>';
+  const $ = id => document.getElementById(id);
+
+  // Render questions
+  let html = '', g = '';
+  Q.forEach((x, i) => {
+    if (x.group !== g) { g = x.group; html += `<div class="sc-group">${g}</div>`; }
+    html += `<div class="q" id="q-${x.id}"><p>${i + 1}. ${x.q}</p><small>${x.hint}</small>
+      <div class="opts" role="group" aria-label="Answer">
+        <button type="button" data-q="${x.id}" data-v="yes">Yes</button>
+        <button type="button" data-q="${x.id}" data-v="no">No</button>
+        <button type="button" data-q="${x.id}" data-v="unsure">Not sure</button>
+      </div></div>`;
+  });
+  $('questions').innerHTML = html;
+
+  $('questions').addEventListener('click', e => {
+    const b = e.target.closest('button[data-q]'); if (!b) return;
+    ans[b.dataset.q] = b.dataset.v;
+    b.parentElement.querySelectorAll('button').forEach(o => { o.classList.toggle('on', o === b); o.setAttribute('aria-pressed', o === b); });
+    b.closest('.q').classList.add('answered');
+    const n = Object.keys(ans).length;
+    $('prog-t').textContent = `${n} / ${Q.length} answered`;
+    $('prog-b').style.width = (n / Q.length * 100) + '%';
+    $('see').disabled = n < Q.length;
+    $('see-hint').textContent = n < Q.length ? `${Q.length - n} to go.` : 'All set.';
+  });
+
+  let result = {};
+  function show() {
+    const yes = Q.filter(x => ans[x.id] === 'yes');
+    const todo = Q.filter(x => ans[x.id] !== 'yes').sort((a, b) => b.w - a.w || (ans[a.id] === 'no' ? -1 : 1));
+    const score = Math.round(yes.reduce((s, x) => s + x.w, 0) / total * 100);
+    let grade, color, head, sum;
+    if (score >= 85) { grade = 'SOLID'; color = 'var(--green)'; head = 'You\'re ahead of most small businesses.'; sum = 'Nice work. Knock out the few items below and you\'re in great shape.'; }
+    else if (score >= 60) { grade = 'NEEDS WORK'; color = 'var(--amber)'; head = 'Good start, but there are real gaps.'; sum = 'The basics are partly there. The fixes below close the gaps attackers look for first.'; }
+    else { grade = 'AT RISK'; color = '#f87171'; head = 'Your business is exposed right now.'; sum = 'Don\'t panic. Most of this is quick to fix. Start at the top of the list and work down.'; }
+    $('score').textContent = score;
+    $('grade').textContent = grade;
+    $('grade').style.cssText = `color:${color};border:1px solid ${color};background:rgba(255,255,255,0.03)`;
+    $('headline').textContent = head;
+    $('summary').textContent = sum + ` (${yes.length} of ${Q.length} covered.)`;
+    const fg = $('ring-fg'); fg.style.stroke = color;
+    requestAnimationFrame(() => fg.style.strokeDashoffset = 326.7 * (1 - score / 100));
+
+    $('fixes').innerHTML = todo.length ? todo.map(x => `
+      <div class="fix ${ans[x.id] === 'unsure' ? 'unsure' : ''}">
+        <div class="fix-top"><h3>${x.title}</h3><span class="pri">${ans[x.id] === 'unsure' ? 'CHECK THIS' : x.pri.toUpperCase()}</span></div>
+        <p class="why">${x.why}</p>
+        <ol>${x.steps.map(s => `<li>${s}</li>`).join('')}</ol>
+        <div class="vids">${x.vids.map(v => `<a class="vid" href="${v.url || yt(v.q)}" target="_blank" rel="noopener">${ytIcon}${v.t}</a>`).join('')}</div>
+      </div>`).join('') : '<div class="panel"><h2>Nothing to fix. Impressive.</h2><p class="hint" style="margin:0">Want a second set of eyes anyway? The free IT health check digs deeper than 12 questions.</p></div>';
+    $('passed').innerHTML = yes.map(x => `<li>${x.title}</li>`).join('');
+    $('passed-wrap').hidden = !yes.length;
+
+    result = { score, grade, needs_fixing: todo.map(x => `${x.title}${ans[x.id] === 'unsure' ? ' (not sure)' : ''}`).join('; ') || 'none' };
+    $('quiz').hidden = true;
+    document.querySelector('.page-hero').hidden = true;
+    $('results').hidden = false;
+    scrollTo({ top: 0, behavior: 'smooth' });
+  }
+  $('see').addEventListener('click', show);
+  $('retake').addEventListener('click', () => {
+    $('results').hidden = true; $('quiz').hidden = false; document.querySelector('.page-hero').hidden = false;
+    scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  const f = $('send-form');
+  f.addEventListener('submit', async e => {
+    e.preventDefault();
+    const btn = f.querySelector('button'); btn.disabled = true; btn.textContent = 'Sending...';
+    const fd = new FormData(f);
+    fd.append('_subject', `IT scorecard: ${result.score}/100 (${result.grade})`);
+    fd.append('inquiry', 'IT scorecard');
+    Object.entries(result).forEach(([k, v]) => fd.append(k, v));
+    try {
+      const r = await fetch('https://formspree.io/f/mzdwkzkg', { method: 'POST', body: fd, headers: { Accept: 'application/json' } });
+      if (!r.ok) throw 0;
+      $('send-msg').textContent = 'Got it. Your fix list is on its way, usually the same day.';
+      f.reset();
+    } catch {
+      $('send-msg').style.color = 'var(--amber)';
+      $('send-msg').textContent = 'That didn\'t go through. Use "Print / save as PDF" above, or email hello@riverottertech.com.';
+    }
+    btn.disabled = false; btn.textContent = 'Send it';
+  });
+})();
+</script>
+</body>
+</html>
