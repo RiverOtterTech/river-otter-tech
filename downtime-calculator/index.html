@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Downtime Cost Calculator | River Otter Tech</title>
+<meta name="description" content="Free calculator: see what an hour of IT downtime really costs your small business in lost payroll and lost revenue."/>
+<link rel="canonical" href="https://riverottertech.com/downtime-calculator/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="River Otter Tech">
+<meta property="og:title" content="What does an hour of downtime cost your business?">
+<meta property="og:description" content="Free calculator: see what an hour of IT downtime really costs your small business in lost payroll and lost revenue.">
+<meta property="og:url" content="https://riverottertech.com/downtime-calculator/">
+<meta property="og:image" content="https://riverottertech.com/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#030c15">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css?v=3e77dad7">
+</head>
+<body>
+  <div class="grid-bg"></div>
+  <div class="glow a"></div><div class="glow b"></div>
+  <canvas id="topo"></canvas>
+
+  <header class="nav" id="nav">
+    <div class="wrap">
+      <div class="nav-inner">
+        <a class="brand" href="/">
+          <img src="/assets/logo-sm.png" alt="River Otter Tech logo"/>
+          <div><strong>River Otter Tech</strong><span>MANAGED IT &middot; WESTERN MASS</span></div>
+        </a>
+        <nav class="nav-links">
+          <a href="/business/">Managed IT</a>
+          <a href="/scorecard/">IT scorecard</a>
+          <a href="/downtime-calculator/" class="active" aria-current="page">Downtime calculator</a>
+          <a href="/about/">About</a>
+          <a href="/blog/">Blog</a>
+          <a href="/contact/">Contact</a>
+        </nav>
+        <a class="btn btn-cyan nav-cta" href="/business/#checkup">Free IT health check</a>
+        <button class="menu-btn" id="menu-btn" aria-label="Menu">&#9776;</button>
+      </div>
+      <nav class="mobile-menu" id="mobile-menu">
+        <a href="/business/">Managed IT</a>
+        <a href="/scorecard/">IT scorecard</a>
+        <a href="/downtime-calculator/" class="active">Downtime calculator</a>
+        <a href="/about/">About</a>
+        <a href="/blog/">Blog</a>
+        <a href="/contact/">Contact</a>
+        <a href="/business/#checkup" style="color:var(--cyan)">Free IT health check &rarr;</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="wrap page-hero">
+      <div class="reveal">
+        <div class="eyebrow">free tool &middot; downtime calculator</div>
+        <h1 class="title">What does an hour of<br><span style="color:var(--cyan)">downtime cost you?</span></h1>
+        <p class="sub">When the internet drops, email stops, or a PC won't boot, your team still gets paid and customers still need help. Plug in your numbers to see the real cost. Nothing is sent anywhere unless you ask for a copy.</p>
+      </div>
+    </section>
+
+    <section class="wrap section" style="padding-top:24px">
+      <div class="tool">
+        <form class="panel reveal" id="calc" onsubmit="return false">
+          <h2>Your business</h2>
+          <p class="hint">Rough numbers are fine. Defaults are a typical 10-person office.</p>
+
+          <div class="field">
+            <div class="field-top"><label for="emp">People who can't work during an outage</label><div class="num"><input id="emp" type="number" min="1" max="500" value="10" inputmode="numeric"></div></div>
+          </div>
+          <div class="field">
+            <div class="field-top"><label for="wage">Average hourly pay (incl. benefits)</label><div class="num"><span>$</span><input id="wage" type="number" min="0" max="500" value="35" inputmode="decimal"></div></div>
+            <small>If you only know salaries: yearly salary &divide; 2,080, then add about 25% for taxes and benefits.</small>
+          </div>
+          <div class="field">
+            <div class="field-top"><label for="rev">Yearly revenue</label><div class="num"><span>$</span><input id="rev" type="number" min="0" step="10000" value="1500000" inputmode="numeric"></div></div>
+          </div>
+          <div class="field">
+            <div class="field-top"><label for="prod">How much work stops when IT is down?</label><b class="mono" id="prod-v">75%</b></div>
+            <input id="prod" type="range" min="0" max="100" step="5" value="75">
+            <small>Phones, email, scheduling, billing, the shared drive. Most offices lose most of their day.</small>
+          </div>
+          <div class="field">
+            <div class="field-top"><label for="revloss">How much revenue is lost (not just delayed)?</label><b class="mono" id="revloss-v">25%</b></div>
+            <input id="revloss" type="range" min="0" max="100" step="5" value="25">
+            <small>Missed calls, walk-outs, orders you can't take, jobs that slip to next week.</small>
+          </div>
+          <div class="field">
+            <div class="field-top"><label for="hrs">Hours per outage</label><div class="num"><input id="hrs" type="number" min="0.5" max="72" step="0.5" value="4" inputmode="decimal"></div></div>
+          </div>
+          <div class="field" style="margin-bottom:0">
+            <div class="field-top"><label for="inc">Outages per year</label><div class="num"><input id="inc" type="number" min="0" max="100" value="3" inputmode="numeric"></div></div>
+            <small>Count the internet going out, ransomware or a hacked mailbox, a server or main PC dying, and "nobody can print or log in" mornings.</small>
+          </div>
+        </form>
+
+        <div class="panel hl reveal" style="transition-delay:.08s" id="results" aria-live="polite">
+          <div class="big-label">Every hour you're down costs about</div>
+          <div class="big-num" id="r-hour">$0</div>
+          <div class="kpis">
+            <div class="kpi"><b id="r-incident">$0</b><span>per outage</span></div>
+            <div class="kpi"><b id="r-year">$0</b><span>per year</span></div>
+          </div>
+          <div class="bar-row"><div class="bl"><span>Paid time with no work</span><span class="mono" id="r-pay">$0/hr</span></div><div class="bar"><i id="b-pay" style="width:0"></i></div></div>
+          <div class="bar-row"><div class="bl"><span>Lost revenue</span><span class="mono" id="r-revh">$0/hr</span></div><div class="bar"><i class="alt" id="b-rev" style="width:0"></i></div></div>
+          <p class="note" id="r-line"></p>
+          <p class="note" style="margin-top:12px;border-top:none;padding-top:0">This leaves out overtime to catch up, emergency repair bills, data you can't get back, and customers who quietly go elsewhere, so the real number is usually higher.</p>
+
+          <div style="margin-top:22px" class="no-print">
+            <a class="btn btn-cyan" href="/business/#checkup" style="width:100%">Lower this number: free IT health check &rarr;</a>
+            <p style="color:var(--muted);font-size:13.5px;margin-top:16px">Want a copy of this estimate?</p>
+            <form class="mini-form" id="send-form">
+              <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" style="display:none" aria-hidden="true"/>
+              <input type="email" name="email" placeholder="Your email" required/>
+              <button class="btn btn-outline" type="submit">Email it to me</button>
+            </form>
+            <div class="form-msg" id="send-msg"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap section" style="padding-top:24px">
+      <div class="cta-band reveal">
+        <div>
+          <h2>Not sure where you're exposed?</h2>
+          <p>Take the free 3-minute IT scorecard and get a fix list with how-to videos.</p>
+        </div>
+        <div class="cta-actions">
+          <a class="btn btn-cyan" href="/scorecard/">Take the IT scorecard &rarr;</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap foot">
+      <div class="brand"><img src="/assets/logo-sm.png" alt=""/><strong style="font-size:15px">River Otter Tech</strong></div>
+      <nav class="foot-links">
+        <a href="/business/">Managed IT</a><a href="/scorecard/">IT scorecard</a><a href="/downtime-calculator/">Downtime calculator</a><a href="/about/">About</a><a href="/blog/">Blog</a><a href="/contact/">Contact</a><a href="/services/">For MSPs</a>
+      </nav>
+      <a class="mail" href="mailto:hello@riverottertech.com">hello@riverottertech.com</a>
+    </div>
+    <div class="wrap foot-copy mono">&copy; 2026 River Otter Tech &middot; Westfield, MA &middot; Managed IT for Western Mass small businesses</div>
+  </footer>
+<script src="/assets/site.js?v=3e77dad7"></script>
+<script>
+(function () {
+  const $ = id => document.getElementById(id);
+  const ids = ['emp','wage','rev','prod','revloss','hrs','inc'];
+  const usd = n => '$' + Math.round(n).toLocaleString('en-US');
+  const val = id => Math.max(0, parseFloat($(id).value) || 0);
+  let last = {};
+  function calc() {
+    const emp = val('emp'), wage = val('wage'), rev = val('rev');
+    const prod = val('prod') / 100, revloss = val('revloss') / 100;
+    const hrs = val('hrs'), inc = val('inc');
+    $('prod-v').textContent = Math.round(prod * 100) + '%';
+    $('revloss-v').textContent = Math.round(revloss * 100) + '%';
+    const payH = emp * wage * prod;              // paid time with no work
+    const revH = (rev / 2080) * revloss;         // revenue per business hour x share lost
+    const hour = payH + revH, incident = hour * hrs, year = incident * inc;
+    $('r-hour').textContent = usd(hour);
+    $('r-incident').textContent = usd(incident);
+    $('r-year').textContent = usd(year);
+    $('r-pay').textContent = usd(payH) + '/hr';
+    $('r-revh').textContent = usd(revH) + '/hr';
+    const mx = Math.max(payH, revH, 1);
+    $('b-pay').style.width = (payH / mx * 100) + '%';
+    $('b-rev').style.width = (revH / mx * 100) + '%';
+    $('r-line').textContent = year > 0
+      ? `That's about ${usd(year / 12)} a month in downtime, spread across ${inc} outage${inc == 1 ? '' : 's'} of ${hrs} hour${hrs == 1 ? '' : 's'} each. Cutting just one outage a year saves you ${usd(incident)}.`
+      : 'Add how many outages you have a year to see the yearly cost.';
+    last = { employees: emp, hourly_pay: wage, yearly_revenue: rev, work_stopped_pct: Math.round(prod*100), revenue_lost_pct: Math.round(revloss*100), hours_per_outage: hrs, outages_per_year: inc, cost_per_hour: usd(hour), cost_per_outage: usd(incident), cost_per_year: usd(year) };
+  }
+  ids.forEach(id => $(id).addEventListener('input', calc));
+  calc();
+
+  const f = $('send-form');
+  f.addEventListener('submit', async e => {
+    e.preventDefault();
+    const btn = f.querySelector('button'); btn.disabled = true; btn.textContent = 'Sending...';
+    const fd = new FormData(f);
+    fd.append('_subject', 'Downtime calculator estimate request');
+    fd.append('inquiry', 'Downtime calculator');
+    Object.entries(last).forEach(([k, v]) => fd.append(k, v));
+    try {
+      const r = await fetch('https://formspree.io/f/mzdwkzkg', { method: 'POST', body: fd, headers: { Accept: 'application/json' } });
+      if (!r.ok) throw 0;
+      $('send-msg').textContent = "Got it. I'll send your estimate over, usually the same day.";
+      f.reset();
+    } catch {
+      $('send-msg').style.color = 'var(--amber)';
+      $('send-msg').textContent = 'That didn\'t go through. Email hello@riverottertech.com and I\'ll send it.';
+    }
+    btn.disabled = false; btn.textContent = 'Email it to me';
+  });
+})();
+</script>
+</body>
+</html>
