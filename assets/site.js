@@ -2,7 +2,7 @@
 (function(){
   if (document.querySelector('.portal-fab')) return;
   var a=document.createElement('a');
-  a.className='portal-fab'; a.href='https://riverottertech.servicedesk.atera.com'; a.target='_blank'; a.rel='noopener';
+  a.className='portal-fab'; a.href='https://riverottertech.com.servicedesk.atera.com/'; a.target='_blank'; a.rel='noopener';
   a.setAttribute('aria-label','Open the customer support portal');
   a.innerHTML='<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 14v-2a8 8 0 0 1 16 0v2M4 14h3v6H5a1 1 0 0 1-1-1zM20 14h-3v6h2a1 1 0 0 0 1-1zM17 20a4 4 0 0 1-4 2h-1"/></svg><span>Customer Portal</span>';
   document.body.appendChild(a);
